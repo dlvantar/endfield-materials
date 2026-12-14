@@ -2,6 +2,8 @@
   'use strict';
 
   const $ = (selector, root = document) => root.querySelector(selector);
+  const EN = String(document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const L = (zh, en) => EN ? en : zh;
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const CONFIG = window.EFB_SUPABASE || {};
   const BASE = String(CONFIG.url || '').replace(/\/+$/, '');
@@ -42,7 +44,13 @@
   let loadingOrders = false;
   let authWired = false;
 
-  const STATUS_LABELS = {
+  const STATUS_LABELS = EN ? {
+    submitted: 'SUBMITTED',
+    confirmed: 'CONFIRMED',
+    preparing: 'PREPARING',
+    delivered: 'DELIVERED',
+    cancelled: 'CANCELLED'
+  } : {
     submitted: '待确认 / SUBMITTED',
     confirmed: '已确认 / CONFIRMED',
     preparing: '备货中 / PREPARING',
@@ -127,7 +135,7 @@
     if (!items.length) {
       const empty = document.createElement('p');
       empty.className = 'order-summary-empty';
-      empty.textContent = '尚未选择建材。';
+      empty.textContent = L('尚未选择建材。', 'No materials selected.');
       orderLines.appendChild(empty);
     } else {
       items.forEach((item) => {
@@ -161,7 +169,7 @@
     if (!rows.length) {
       const empty = document.createElement('div');
       empty.className = 'catalog-state';
-      empty.textContent = '当前没有可采购的建材。';
+      empty.textContent = L('当前没有可采购的建材。', 'No materials are available for purchase.');
       grid.appendChild(empty);
       setCatalogCount(0);
       return;
@@ -189,7 +197,7 @@
       const kind = document.createElement('span');
       kind.textContent = 'BUILDING MATERIAL';
       const label = document.createElement('span');
-      label.textContent = '标准建材';
+      label.textContent = L('标准建材', 'Standard material');
       sub.append(kind, label);
 
       const price = document.createElement('div');
@@ -197,7 +205,7 @@
       const priceB = document.createElement('b');
       priceB.textContent = formatNumber(row.unit_price_dc);
       const priceSmall = document.createElement('small');
-      priceSmall.textContent = `DC / ${row.unit_label || '件'}`;
+      priceSmall.textContent = EN ? 'DC / unit' : `DC / ${row.unit_label || '件'}`;
       price.append(priceB, priceSmall);
 
       const stepper = document.createElement('div');
@@ -206,7 +214,7 @@
       minus.type = 'button';
       minus.className = 'material-card__step';
       minus.dataset.step = '-1';
-      minus.setAttribute('aria-label', `${code} 减少`);
+      minus.setAttribute('aria-label', `${code} ${L('减少', 'decrease')}`);
       minus.textContent = '−';
       const input = document.createElement('input');
       input.className = 'material-card__qty';
@@ -215,18 +223,18 @@
       input.max = '9999';
       input.inputMode = 'numeric';
       input.value = String(quantities.get(code) || 0);
-      input.setAttribute('aria-label', `${code} 数量`);
+      input.setAttribute('aria-label', `${code} ${L('数量', 'quantity')}`);
       const plus = document.createElement('button');
       plus.type = 'button';
       plus.className = 'material-card__step';
       plus.dataset.step = '1';
-      plus.setAttribute('aria-label', `${code} 增加`);
+      plus.setAttribute('aria-label', `${code} ${L('增加', 'increase')}`);
       plus.textContent = '+';
       stepper.append(minus, input, plus);
 
       const line = document.createElement('div');
       line.className = 'material-card__line';
-      line.appendChild(document.createTextNode('小计'));
+      line.appendChild(document.createTextNode(L('小计', 'Subtotal')));
       const lineValue = document.createElement('b');
       lineValue.textContent = '0 DC';
       line.appendChild(lineValue);
@@ -257,13 +265,13 @@
 
   async function loadCatalog() {
     if (!BASE || !KEY) {
-      setCatalogError('Supabase 配置缺失，建材价格库不可用。');
+      setCatalogError(L('Supabase 配置缺失，建材价格库不可用。', 'Supabase configuration is missing; the price book is unavailable.'));
       return;
     }
     if (grid) {
       const state = document.createElement('div');
       state.className = 'catalog-state';
-      state.textContent = '正在读取建材价格库……';
+      state.textContent = L('正在读取建材价格库……', 'Loading material price book…');
       grid.replaceChildren(state);
     }
     const controller = new AbortController();
@@ -280,7 +288,7 @@
       const rows = await response.json();
       renderCatalog(Array.isArray(rows) ? rows : []);
     } catch (error) {
-      setCatalogError(error.name === 'AbortError' ? '建材价格库读取超时，请重试。' : `建材价格库读取失败：${error.message || '未知错误'}`);
+      setCatalogError(error.name === 'AbortError' ? L('建材价格库读取超时，请重试。', 'The material price book timed out. Please try again.') : L(`建材价格库读取失败：${error.message || '未知错误'}`, `Could not load the material price book: ${error.message || 'unknown error'}`));
     } finally {
       window.clearTimeout(timer);
     }
@@ -304,21 +312,21 @@
     if (!ordersList || !ordersState || loadingOrders) return;
     loadingOrders = true;
     ordersState.hidden = false;
-    ordersState.textContent = '登录后查看采购记录。';
+    ordersState.textContent = L('登录后查看采购记录。', 'Sign in to view order history.');
     ordersList.replaceChildren();
     try {
       const auth = await waitForAuth();
       if (!auth || typeof auth.getSession !== 'function') {
-        ordersState.textContent = '登录服务尚未加载，请刷新页面后重试。';
+        ordersState.textContent = L('登录服务尚未加载，请刷新页面后重试。', 'The sign-in service is not ready. Refresh and try again.');
         return;
       }
       const session = await auth.getSession();
       const token = authToken(session);
       if (!token) {
-        ordersState.textContent = '登录后查看采购记录。';
+        ordersState.textContent = L('登录后查看采购记录。', 'Sign in to view order history.');
         return;
       }
-      ordersState.textContent = '正在读取采购记录……';
+      ordersState.textContent = L('正在读取采购记录……', 'Loading order history…');
       const response = await fetch(`${BASE}/rest/v1/${ORDERS_TABLE}?select=order_no,buyer_name,company_code,delivery_node,items,total_dc,status,created_at&order=created_at.desc&limit=50`, {
         headers: { apikey: KEY, Authorization: `Bearer ${token}`, Accept: 'application/json' }
       });
@@ -329,7 +337,7 @@
       const rows = await response.json();
       renderOrders(Array.isArray(rows) ? rows : []);
     } catch (error) {
-      ordersState.textContent = `采购记录读取失败：${error.message || '未知错误'}`;
+      ordersState.textContent = L(`采购记录读取失败：${error.message || '未知错误'}`, `Could not load order history: ${error.message || 'unknown error'}`);
       ordersState.hidden = false;
     } finally {
       loadingOrders = false;
@@ -340,7 +348,7 @@
     if (!ordersList || !ordersState) return;
     ordersList.replaceChildren();
     if (!rows.length) {
-      ordersState.textContent = '还没有采购单。选择建材并提交第一张采购单。';
+      ordersState.textContent = L('还没有采购单。选择建材并提交第一张采购单。', 'No orders yet. Select materials and submit your first procurement order.');
       ordersState.hidden = false;
       return;
     }
@@ -398,18 +406,18 @@
     setFieldError(deliveryInput, $('#delivery-error'), '');
     if (buyer.length < 2) {
       errors.push(buyerInput);
-      setFieldError(buyerInput, $('#buyer-error'), '请输入至少 2 个字符的采购方名称。');
+      setFieldError(buyerInput, $('#buyer-error'), L('请输入至少 2 个字符的采购方名称。', 'Enter a buyer name of at least 2 characters.'));
     }
     if (company.length < 3) {
       errors.push(companyCodeInput);
-      setFieldError(companyCodeInput, $('#company-code-error'), '请输入至少 3 个字符的公司代码。');
+      setFieldError(companyCodeInput, $('#company-code-error'), L('请输入至少 3 个字符的公司代码。', 'Enter a company code of at least 3 characters.'));
     }
     if (delivery.length < 2) {
       errors.push(deliveryInput);
-      setFieldError(deliveryInput, $('#delivery-error'), '请输入至少 2 个字符的收货节点。');
+      setFieldError(deliveryInput, $('#delivery-error'), L('请输入至少 2 个字符的收货节点。', 'Enter a delivery node of at least 2 characters.'));
     }
     if (!items.length) {
-      showOrderAlert('请先在建材目录中选择至少一种材料并填写数量。');
+      showOrderAlert(L('请先在建材目录中选择至少一种材料并填写数量。', 'Select at least one material and enter a quantity first.'));
       errors.push(null);
     }
     return { buyer, company, delivery, notes, items, errors };
@@ -421,7 +429,7 @@
     clearOrderErrors();
     const data = validateOrder();
     if (data.errors.length) {
-      setOrderStatus('请检查标记的资料后重新提交。', 'error');
+      setOrderStatus(L('请检查标记的资料后重新提交。', 'Please review the highlighted fields and submit again.'), 'error');
       const first = data.errors.find(Boolean);
       if (first) first.focus();
       else grid?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -429,20 +437,20 @@
     }
     const auth = await waitForAuth();
     if (!auth || typeof auth.getRequiredIdentity !== 'function') {
-      setOrderStatus('登录服务尚未加载，请刷新页面后重试。', 'error');
+      setOrderStatus(L('登录服务尚未加载，请刷新页面后重试。', 'The sign-in service is not ready. Refresh and try again.'), 'error');
       return;
     }
     let identity;
     try {
       identity = await auth.getRequiredIdentity();
     } catch (error) {
-      setOrderStatus(error.message || '请先登录并绑定身份后再提交采购单。', 'error');
+      setOrderStatus(error.message || L('请先登录并绑定身份后再提交采购单。', 'Sign in with a linked identity before submitting an order.'), 'error');
       return;
     }
     submitting = true;
     if (orderSubmit) orderSubmit.disabled = true;
     if (orderForm) orderForm.setAttribute('aria-busy', 'true');
-    setOrderStatus('正在提交采购单……', 'pending');
+    setOrderStatus(L('正在提交采购单……', 'Submitting procurement order…'), 'pending');
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), TIMEOUT);
     try {
@@ -480,11 +488,11 @@
       });
       updateOrderSummary();
       if (successDialog) successDialog.showModal();
-      setOrderStatus('采购单已提交，供应站会通过邮件收到通知。', 'success');
+      setOrderStatus(L('采购单已提交，供应站会通过邮件收到通知。', 'Order submitted. The supply station will be notified by email.'), 'success');
       loadOrders();
     } catch (error) {
-      if (error.name === 'AbortError') setOrderStatus('采购单提交超时，请重试。', 'error');
-      else setOrderStatus(`提交失败：${error.message || '未知错误'}`, 'error');
+      if (error.name === 'AbortError') setOrderStatus(L('采购单提交超时，请重试。', 'Order submission timed out. Please try again.'), 'error');
+      else setOrderStatus(L(`提交失败：${error.message || '未知错误'}`, `Submission failed: ${error.message || 'unknown error'}`), 'error');
     } finally {
       window.clearTimeout(timer);
       submitting = false;
@@ -509,7 +517,7 @@
     if (receiptTotal) receiptTotal.textContent = `${formatMoney(order.total_dc || data.items.reduce((sum, item) => sum + item.price * item.qty, 0))} DC`;
     if (receiptCount) receiptCount.textContent = String((order.items || data.items).length);
     if (receiptTime) receiptTime.textContent = formatDateTime(order.created_at || new Date());
-    if (lede) lede.textContent = '采购单已进入供应站核验队列。管理员会收到邮件通知，最终库存与交付时间以供应站确认为准。';
+    if (lede) lede.textContent = L('采购单已进入供应站核验队列。管理员会收到邮件通知，最终库存与交付时间以供应站确认为准。', 'The order is now in the supply station review queue. The administrator will be notified by email; final stock and delivery timing are subject to supply station confirmation.');
   }
 
   function wireOrderForm() {
