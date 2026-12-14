@@ -21,6 +21,7 @@
   const grid = $('#material-grid');
   const orderForm = $('#material-order-form');
   const buyerInput = $('#buyer-name');
+  const companyCodeInput = $('#company-code');
   const deliveryInput = $('#delivery-node');
   const notesInput = $('#order-notes');
   const orderLines = $('#order-lines');
@@ -318,7 +319,7 @@
         return;
       }
       ordersState.textContent = '正在读取采购记录……';
-      const response = await fetch(`${BASE}/rest/v1/${ORDERS_TABLE}?select=order_no,buyer_name,delivery_node,items,total_dc,status,created_at&order=created_at.desc&limit=50`, {
+      const response = await fetch(`${BASE}/rest/v1/${ORDERS_TABLE}?select=order_no,buyer_name,company_code,delivery_node,items,total_dc,status,created_at&order=created_at.desc&limit=50`, {
         headers: { apikey: KEY, Authorization: `Bearer ${token}`, Accept: 'application/json' }
       });
       if (!response.ok) {
@@ -355,7 +356,7 @@
       no.textContent = String(row.order_no || '—');
       const meta = document.createElement('div');
       meta.className = 'order-row__meta';
-      meta.textContent = `${formatDateTime(row.created_at)} · ${row.buyer_name || '—'} · ${row.delivery_node || '—'}`;
+      meta.textContent = `${formatDateTime(row.created_at)} · ${row.buyer_name || '—'} · ${row.company_code || '—'} · ${row.delivery_node || '—'}`;
       identity.append(no, meta);
       const status = document.createElement('span');
       status.className = `order-status order-status--${String(row.status || 'submitted')}`;
@@ -387,15 +388,21 @@
 
   function validateOrder() {
     const buyer = buyerInput ? buyerInput.value.trim() : '';
+    const company = companyCodeInput ? companyCodeInput.value.trim() : '';
     const delivery = deliveryInput ? deliveryInput.value.trim() : '';
     const notes = notesInput ? notesInput.value.trim() : '';
     const items = selectedItems();
     const errors = [];
     setFieldError(buyerInput, $('#buyer-error'), '');
+    setFieldError(companyCodeInput, $('#company-code-error'), '');
     setFieldError(deliveryInput, $('#delivery-error'), '');
     if (buyer.length < 2) {
       errors.push(buyerInput);
       setFieldError(buyerInput, $('#buyer-error'), '请输入至少 2 个字符的采购方名称。');
+    }
+    if (company.length < 3) {
+      errors.push(companyCodeInput);
+      setFieldError(companyCodeInput, $('#company-code-error'), '请输入至少 3 个字符的公司代码。');
     }
     if (delivery.length < 2) {
       errors.push(deliveryInput);
@@ -405,7 +412,7 @@
       showOrderAlert('请先在建材目录中选择至少一种材料并填写数量。');
       errors.push(null);
     }
-    return { buyer, delivery, notes, items, errors };
+    return { buyer, company, delivery, notes, items, errors };
   }
 
   async function submitOrder(event) {
@@ -452,6 +459,7 @@
           user_id: identity.userId,
           auth_provider: identity.authProvider,
           buyer_name: data.buyer,
+          company_code: data.company,
           delivery_node: data.delivery,
           notes: data.notes || null,
           items: data.items.map((item) => ({ code: item.code, qty: item.qty })),
@@ -488,6 +496,7 @@
   function showReceipt(order, data) {
     const receiptNo = $('#order-receipt-no');
     const receiptBuyer = $('#order-receipt-buyer');
+    const receiptCompany = $('#order-receipt-company');
     const receiptDelivery = $('#order-receipt-delivery');
     const receiptTotal = $('#order-receipt-total');
     const receiptCount = $('#order-receipt-count');
@@ -495,6 +504,7 @@
     const lede = $('#order-success-lede');
     if (receiptNo) receiptNo.textContent = order.order_no || '—';
     if (receiptBuyer) receiptBuyer.textContent = order.buyer_name || data.buyer;
+    if (receiptCompany) receiptCompany.textContent = order.company_code || data.company;
     if (receiptDelivery) receiptDelivery.textContent = order.delivery_node || data.delivery;
     if (receiptTotal) receiptTotal.textContent = `${formatMoney(order.total_dc || data.items.reduce((sum, item) => sum + item.price * item.qty, 0))} DC`;
     if (receiptCount) receiptCount.textContent = String((order.items || data.items).length);
@@ -505,8 +515,8 @@
   function wireOrderForm() {
     if (!orderForm) return;
     orderForm.addEventListener('submit', submitOrder);
-    [buyerInput, deliveryInput].forEach((input) => {
-      if (input) input.addEventListener('input', () => setFieldError(input, input === buyerInput ? $('#buyer-error') : $('#delivery-error'), ''));
+    [[buyerInput, $('#buyer-error')], [companyCodeInput, $('#company-code-error')], [deliveryInput, $('#delivery-error')]].forEach(([input, error]) => {
+      if (input) input.addEventListener('input', () => setFieldError(input, error, ''));
     });
     if (grid) {
       grid.addEventListener('click', (event) => {
