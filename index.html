@@ -8,7 +8,7 @@
   <title>建材采购 · 终末地建材供应</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M0 0h34L48 14v34H14L0 34Z' fill='%23e8c94b'/%3E%3Cpath d='M10 12h20v5H15v5h12v5H15v9h-5V12Z' fill='%23121514'/%3E%3Cpath d='M33 12h5v20h-5z' fill='%23121514'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="./materials.css?v=1">
+  <link rel="stylesheet" href="./materials.css?v=2">
   <link rel="stylesheet" href="./discord-auth.css?v=3">
 </head>
 <body>
@@ -134,7 +134,10 @@
                 <div class="form-alert" id="order-alert" role="alert" hidden><span aria-hidden="true">!</span><p></p></div>
                 <div class="form-row">
                   <div class="field"><label for="buyer-name"><span>采购方 <i class="required" aria-hidden="true">*</i></span><em class="label-en">BUYER / GROUP</em></label><input id="buyer-name" name="buyer" type="text" maxlength="80" required aria-required="true" placeholder="个人姓名或联合体名称" aria-describedby="buyer-error"><p class="field-error" id="buyer-error"></p></div>
-                  <div class="field"><label for="delivery-node"><span>收货节点 <i class="required" aria-hidden="true">*</i></span><em class="label-en">DELIVERY NODE</em></label><input id="delivery-node" name="delivery" type="text" maxlength="80" required aria-required="true" placeholder="站点、仓库或公司代码" aria-describedby="delivery-error"><p class="field-error" id="delivery-error"></p></div>
+                  <div class="field"><label for="company-code"><span>公司代码 <i class="required" aria-hidden="true">*</i></span><em class="label-en">COMPANY CODE</em></label><input id="company-code" name="company" type="text" maxlength="40" required aria-required="true" placeholder="例：NF-07 / 北境重工" aria-describedby="company-code-error"><p class="field-error" id="company-code-error"></p></div>
+                </div>
+                <div class="form-row form-row--single">
+                  <div class="field"><label for="delivery-node"><span>收货节点 <i class="required" aria-hidden="true">*</i></span><em class="label-en">DELIVERY NODE</em></label><input id="delivery-node" name="delivery" type="text" maxlength="80" required aria-required="true" placeholder="站点、仓库或交付地址" aria-describedby="delivery-error"><p class="field-error" id="delivery-error"></p></div>
                 </div>
                 <div class="field"><label for="order-notes"><span>采购备注</span><em class="label-en">PROCUREMENT NOTES / OPTIONAL</em></label><textarea id="order-notes" name="notes" rows="3" maxlength="500" placeholder="交付时间、包装要求、批次安排或其他说明…" aria-describedby="notes-help"></textarea><p class="field-help" id="notes-help">选填，最多 500 个字符。请勿填写真实账户密码或其他敏感凭证。</p></div>
                 <div class="form-actions"><p class="form-note"><span aria-hidden="true">///</span> <span>采购单价格为供应站统一价；提交后由管理员确认库存与交付。</span></p><button type="submit" class="submit-button" id="order-submit"><span class="submit-copy"><b>提交采购单</b><em>SUBMIT ORDER</em></span><span class="submit-icon" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></span></button></div>
@@ -181,7 +184,7 @@
     <div class="modal-shell">
       <div class="success-top"><span class="eyebrow">PROCUREMENT ORDER RECEIVED</span><button type="button" class="modal-close modal-close--light" data-close aria-label="关闭采购单回执"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="success-body"><span class="success-mark" aria-hidden="true"><svg><use href="#i-check"></use></svg></span><p class="eyebrow">EFM MATERIALS / RECEIPT</p><h2 id="order-success-title">采购单已提交</h2><p class="success-lede" id="order-success-lede">采购单已进入供应站核验队列。</p>
-        <dl class="receipt"><div><dt>采购单号</dt><dd id="order-receipt-no">—</dd></div><div><dt>采购方</dt><dd id="order-receipt-buyer">—</dd></div><div><dt>收货节点</dt><dd id="order-receipt-delivery">—</dd></div><div><dt>采购合计</dt><dd id="order-receipt-total">—</dd></div><div><dt>材料种类</dt><dd id="order-receipt-count">—</dd></div><div><dt>提交时间</dt><dd id="order-receipt-time">—</dd></div></dl>
+        <dl class="receipt"><div><dt>采购单号</dt><dd id="order-receipt-no">—</dd></div><div><dt>采购方</dt><dd id="order-receipt-buyer">—</dd></div><div><dt>公司代码</dt><dd id="order-receipt-company">—</dd></div><div><dt>收货节点</dt><dd id="order-receipt-delivery">—</dd></div><div><dt>采购合计</dt><dd id="order-receipt-total">—</dd></div><div><dt>材料种类</dt><dd id="order-receipt-count">—</dd></div><div><dt>提交时间</dt><dd id="order-receipt-time">—</dd></div></dl>
         <div class="success-actions"><button type="button" class="button button--ghost" data-close>继续采购</button><button type="button" class="button button--ink" id="order-view-orders">查看采购记录</button></div><p class="modal-fineprint">管理员会通过邮件收到采购单通知。最终库存、价格与交付以供应站确认结果为准。</p>
       </div>
     </div>
@@ -190,6 +193,6 @@
   <script src="./supabase-config.js?v=1"></script>
   <script src="./supabase-js.js?v=1"></script>
   <script src="./supabase-auth.js?v=1"></script>
-  <script src="./materials.js?v=1"></script>
+  <script src="./materials.js?v=2"></script>
 </body>
 </html>
