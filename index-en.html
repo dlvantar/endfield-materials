@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111412">
+  <meta name="description" content="Endfield Materials · Joint materials procurement terminal. Select materials, quantities, and a delivery node; submit a procurement order.">
+  <title>Material Orders · Endfield Materials</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M0 0h34L48 14v34H14L0 34Z' fill='%23e8c94b'/%3E%3Cpath d='M10 12h20v5H15v5h12v5H15v9h-5V12Z' fill='%23121514'/%3E%3Cpath d='M33 12h5v20h-5z' fill='%23121514'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="alternate" hreflang="zh-CN" href="./index.html">
+  <link rel="stylesheet" href="./materials.css?v=2">
+  <link rel="stylesheet" href="./discord-auth.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 20 20"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M6.5 5.5h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 12v2" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 20 20"><circle cx="7" cy="7" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.4 9.4L16 16M12.8 12.8l2.1-2.1M14.7 14.7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="rail" aria-label="Materials navigation">
+      <a class="brand" href="./index.html" aria-label="Endfield Materials, back to home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M0 0h34L48 14v34H14L0 34Z" fill="#e8c94b"/>
+            <path d="M10 12h20v5H15v5h12v5H15v9h-5V12Z" fill="#121514"/>
+            <path d="M33 12h5v20h-5z" fill="#121514"/>
+            <path d="M35 34l4 4v-4h-4Z" fill="#121514"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><b>ENDFIELD</b><span>Materials</span><em>MATERIALS</em></span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Materials procurement navigation">
+        <a class="nav-link is-active" href="#catalog" title="Material catalog" aria-current="page">
+          <span class="nav-index" aria-hidden="true">01</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M3 7l8-4 8 4-8 4-8-4Z"/><path d="M3 11l8 4 8-4M3 15l8 4 8-4"/></svg></span>
+          <span class="nav-label"><b>Catalog</b><em>CATALOG</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="nav-link" href="#order" title="Confirm order">
+          <span class="nav-index" aria-hidden="true">02</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M5 3h8l4 4v12H5z"/><path d="M13 3v4h4M8 11h6M8 14h6M8 17h3"/></svg></span>
+          <span class="nav-label"><b>Order</b><em>ORDER</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="nav-link" href="#orders" title="My orders">
+          <span class="nav-index" aria-hidden="true">03</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 4h14v14H4zM7 8h8M7 11h8M7 14h5"/></svg></span>
+          <span class="nav-label"><b>My orders</b><em>MY ORDERS</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="rail-status"><span class="signal-dot" aria-hidden="true"></span><div><b>Price book connected</b><em>PRICE BOOK / 10 SKU</em></div></div>
+        <div class="rail-barcode" aria-hidden="true"></div>
+        <div class="rail-meta"><span>BUILD 4.2.6</span><span>© EFM 2026</span></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-right">
+          <a class="topbar-language" href="./index.html" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
+          <a class="admin-entry" href="https://dlvantar.github.io/endfield-bank/deposit-admin.html?view=materials" aria-label="Open unified admin" title="Open unified admin"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.2l6 2.7v5.2c0 3.6-2.4 6.4-6 7.7-3.6-1.3-6-4.1-6-7.7V4.9l6-2.7Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.2 9.9l1.9 1.9 3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Admin</span></a>
+          <div class="clock"><span class="clock-label">LOCAL / CCT</span><time id="live-clock"><span id="live-date">2026.12.14</span><b id="live-time">--:--:--</b></time></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="content">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-slash" aria-hidden="true"></span> ENDFIELD MATERIALS / PROCUREMENT</p>
+            <h1 id="page-title">Prepare materials for<span class="title-block">the next production line.</span></h1>
+            <p class="intro-lede">Joint materials supply terminal. Select standard materials and quantities, confirm the delivery node, and submit an order for supply-station review.</p>
+          </div>
+          <div class="intro-aside">
+            <div class="cycle-block"><span>PRICE BOOK</span><b>10 SKU</b><em>DC / unit · TALOS REGION</em></div>
+            <a class="button button--ink cta-apply" href="#catalog"><span class="button-copy"><b>Open Catalog</b><em>OPEN CATALOG</em></span><span class="button-icon" aria-hidden="true"><svg><use href="#i-arrow-up-right"></use></svg></span></a>
+          </div>
+        </section>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <span class="hero-stripe" aria-hidden="true"></span>
+          <span class="hero-ghost-no" aria-hidden="true">MT</span>
+          <div class="hero-top">
+            <div class="hero-kicker"><span class="kicker-index" aria-hidden="true">01</span><div><p class="eyebrow">MATERIALS / SUPPLY</p><h2 id="hero-title">Joint Materials Price Book</h2></div></div>
+            <div class="hero-live"><span class="live-status"><span class="signal-dot signal-dot--dark" aria-hidden="true"></span>Open for orders</span><span class="hero-sync">SYNC <time id="material-sync">--:--:--</time></span></div>
+          </div>
+          <div class="hero-main">
+            <div class="hero-balance">
+              <div class="balance-line"><span class="balance-value" id="hero-sku-count">10</span><span class="balance-unit">SKU<em>BUILDING MATERIALS / DC</em></span></div>
+              <div class="balance-meta"><span class="delta">Standard material</span><span class="muted">On-demand procurement · unified settlement</span><span class="balance-id">EFM / MATERIAL PROCUREMENT</span></div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="hero-stat-label">Currency <em>CURRENCY</em></span><span class="hero-stat-value">DC</span><span class="hero-stat-index" aria-hidden="true">A / 01</span></div>
+            <div class="hero-stat"><span class="hero-stat-label">Unit <em>UNIT</em></span><span class="hero-stat-value">unit</span><span class="hero-stat-index" aria-hidden="true">A / 02</span></div>
+            <div class="hero-stat"><span class="hero-stat-label">Price entries <em>PRICE BOOK</em></span><span class="hero-stat-value"><span id="hero-price-count">10</span> <small>SKU</small></span><span class="hero-stat-index" aria-hidden="true">A / 03</span></div>
+            <a class="hero-stat hero-stat--accent" href="#catalog"><span class="hero-stat-label">Catalog <em>CATALOG</em></span><span class="hero-stat-value">Select materials</span><span class="hero-stat-link">View prices <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></a>
+          </div>
+        </section>
+
+        <section class="section" id="catalog" aria-labelledby="catalog-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">01</span>
+            <div class="section-heading"><p class="eyebrow">MATERIAL CATALOG / PRICE BOOK</p><h2 id="catalog-title">Select materials</h2></div>
+            <div class="section-side"><span class="live-inline">PRICE BOOK / EFM</span><p>Prices and units are maintained by the supply station. Quantities update the order summary.</p></div>
+          </header>
+          <div class="catalog-toolbar">
+            <span class="catalog-status"><span class="signal-dot signal-dot--dark" aria-hidden="true"></span><b id="catalog-count">—</b> materials available</span>
+            <span class="catalog-note">Unit price / DC · Unit / unit</span>
+          </div>
+          <div class="material-grid" id="material-grid" aria-live="polite">
+            <div class="catalog-state" id="catalog-state">Loading material price book…</div>
+          </div>
+        </section>
+
+        <section class="section" id="order" aria-labelledby="order-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">02</span>
+            <div class="section-heading"><p class="eyebrow">PURCHASE ORDER / CONFIRMATION</p><h2 id="order-title">Submit Order</h2></div>
+            <div class="section-side"><span class="live-inline">PROCUREMENT / SECURE</span><p>Sign in to enter buyer and delivery details. Orders enter the supply-station review queue and notify the administrator by email.</p></div>
+          </header>
+          <div class="application-panel">
+            <div class="application-form-wrap">
+              <div class="form-head"><div><span class="form-code">FORM 04-M / MATERIAL ORDER</span><h3>Material Order</h3></div><span class="form-secure"><svg aria-hidden="true"><use href="#i-lock"></use></svg>Encrypted</span></div>
+              <form id="material-order-form" novalidate data-discord-gated>
+                <div data-discord-auth></div>
+                <div class="form-alert" id="order-alert" role="alert" hidden><span aria-hidden="true">!</span><p></p></div>
+                <div class="form-row">
+                  <div class="field"><label for="buyer-name"><span>Buyer <i class="required" aria-hidden="true">*</i></span><em class="label-en">BUYER / GROUP</em></label><input id="buyer-name" name="buyer" type="text" maxlength="80" required aria-required="true" placeholder="Individual or group name" aria-describedby="buyer-error"><p class="field-error" id="buyer-error"></p></div>
+                  <div class="field"><label for="company-code"><span>Company Code <i class="required" aria-hidden="true">*</i></span><em class="label-en">COMPANY CODE</em></label><input id="company-code" name="company" type="text" maxlength="40" required aria-required="true" placeholder="e.g. NF-07 / Northern Heavy Industries" aria-describedby="company-code-error"><p class="field-error" id="company-code-error"></p></div>
+                </div>
+                <div class="form-row form-row--single">
+                  <div class="field"><label for="delivery-node"><span>Delivery Node <i class="required" aria-hidden="true">*</i></span><em class="label-en">DELIVERY NODE</em></label><input id="delivery-node" name="delivery" type="text" maxlength="80" required aria-required="true" placeholder="Site, warehouse, or delivery address" aria-describedby="delivery-error"><p class="field-error" id="delivery-error"></p></div>
+                </div>
+                <div class="field"><label for="order-notes"><span>Procurement Notes</span><em class="label-en">PROCUREMENT NOTES / OPTIONAL</em></label><textarea id="order-notes" name="notes" rows="3" maxlength="500" placeholder="Delivery time, packaging, batch notes…" aria-describedby="notes-help"></textarea><p class="field-help" id="notes-help">Optional, up to 500 characters. Do not enter real account passwords or other sensitive credentials.</p></div>
+                <div class="form-actions"><p class="form-note"><span aria-hidden="true">///</span> <span>Prices are set by the supply station. The administrator confirms stock and delivery after submission.</span></p><button type="submit" class="submit-button" id="order-submit"><span class="submit-copy"><b>Submit Order</b><em>SUBMIT ORDER</em></span><span class="submit-icon" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></span></button></div>
+                <p class="submit-status" id="order-submit-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+
+            <aside class="estimate-panel order-summary-panel" aria-labelledby="order-summary-title">
+              <span class="estimate-ghost" aria-hidden="true">M</span>
+              <div class="estimate-head"><div><p class="eyebrow">ORDER SUMMARY</p><h3 id="order-summary-title">Order Estimate</h3></div><span class="estimate-badge">EFM / 04-M</span></div>
+              <div class="order-summary-lines" id="order-lines"><p class="order-summary-empty">No materials selected.</p></div>
+              <div class="estimate-hero"><span class="estimate-label">Total</span><div class="estimate-total"><b id="order-total">0</b><em>DC</em></div><p>Selected <span id="order-count">0</span> material types</p></div>
+              <div class="estimate-note"><span aria-hidden="true">!</span><p>Final price and availability are confirmed by the supply station. Submitting an order does not complete payment.</p></div>
+              <div class="estimate-footer"><div class="estimate-barcode" aria-hidden="true"></div><div class="estimate-foot-copy"><span>PROCUREMENT INSTRUCTION</span><b>FORM // 04-M</b></div></div>
+            </aside>
+          </div>
+          <div class="process-strip" aria-label="Procurement process"><div class="process-step"><span class="process-index">01</span><span class="process-copy"><b>Submit Order</b><em>SUBMIT</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">02</span><span class="process-copy"><b>Supply review</b><em>VERIFY</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">03</span><span class="process-copy"><b>Prepare</b><em>PREPARE</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">04</span><span class="process-copy"><b>Deliver</b><em>DELIVER</em></span><i aria-hidden="true">→</i></div><div class="process-note"><span>Response</span><b>T+1</b></div></div>
+        </section>
+
+        <section class="section" id="orders" aria-labelledby="orders-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">03</span>
+            <div class="section-heading"><p class="eyebrow">MY ORDERS / PURCHASE HISTORY</p><h2 id="orders-title">Purchase History</h2></div>
+            <div class="section-side"><span class="live-inline">SELF SERVICE / RLS</span><p>Only orders from the signed-in account are shown. Status updates appear here.</p></div>
+          </header>
+          <div class="orders-panel">
+            <div class="orders-panel-head"><div><span class="eyebrow">ENDFIELD MATERIALS / HISTORY</span><b>Order History</b></div><button type="button" class="orders-refresh" id="orders-refresh">Refresh <em>REFRESH</em></button></div>
+            <p class="orders-state" id="orders-state">Sign in to view order history.</p>
+            <div class="orders-list" id="orders-list"></div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <div class="footer-brand"><b>ENDFIELD MATERIALS</b><span>Endfield Materials · Joint Clearing Network Node 07</span></div>
+          <div class="footer-grid" aria-hidden="true"></div>
+          <p class="footer-disclaimer">This page is a visual and interaction demo. Data and prices are fictional and do not constitute a real sale, delivery, or payment commitment. All amounts are in Dispatch Credit (DC).</p>
+          <div class="footer-meta"><span>© 2026 EFM</span><span>SECURE / AES-256</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="order-success-dialog" class="modal modal--success" aria-labelledby="order-success-title">
+    <div class="modal-shell">
+      <div class="success-top"><span class="eyebrow">PROCUREMENT ORDER RECEIVED</span><button type="button" class="modal-close modal-close--light" data-close aria-label="Close order receipt"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+      <div class="success-body"><span class="success-mark" aria-hidden="true"><svg><use href="#i-check"></use></svg></span><p class="eyebrow">EFM MATERIALS / RECEIPT</p><h2 id="order-success-title">Order submitted</h2><p class="success-lede" id="order-success-lede">The order is now in the supply-station review queue.</p>
+        <dl class="receipt"><div><dt>Order Number</dt><dd id="order-receipt-no">—</dd></div><div><dt>Buyer</dt><dd id="order-receipt-buyer">—</dd></div><div><dt>Company Code</dt><dd id="order-receipt-company">—</dd></div><div><dt>Delivery Node</dt><dd id="order-receipt-delivery">—</dd></div><div><dt>Total</dt><dd id="order-receipt-total">—</dd></div><div><dt>Material Types</dt><dd id="order-receipt-count">—</dd></div><div><dt>Submitted At</dt><dd id="order-receipt-time">—</dd></div></dl>
+        <div class="success-actions"><button type="button" class="button button--ghost" data-close>Continue Shopping</button><button type="button" class="button button--ink" id="order-view-orders">View Order History</button></div><p class="modal-fineprint">The administrator will receive the order by email. Final stock, pricing, and delivery are subject to supply-station confirmation.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./supabase-config.js?v=1"></script>
+  <script src="./supabase-js.js?v=1"></script>
+  <script src="./supabase-auth.js?v=2"></script>
+  <script src="./materials.js?v=3"></script>
+</body>
+</html>
