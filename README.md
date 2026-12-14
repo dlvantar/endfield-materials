@@ -70,3 +70,15 @@ https://dlvantar.github.io/endfield-materials/
 | MHL | 4,800 |
 
 > 演示价格与订单数据均为虚构，不构成真实商品销售或支付承诺。
+
+
+## 账户复用
+
+银行站和建材站共用同一个 Supabase 项目、Supabase Auth 会话和 `identity_links`：
+
+- 同一 Discord 身份在两个站点登录都指向同一个 `auth.users`。
+- 同一 Fluxer 身份先按 `identity_links(provider, provider_user_id)` 查找；找不到时再按 `profiles.fluxer_id` 查找；两者都找不到才创建新用户。
+- 两个站点同在 `dlvantar.github.io` 源下，已登录会话可直接复用。
+- 不同登录方式不会按用户名或邮箱自动合并，必须显式绑定。
+
+管理端已合并到银行站管理端：`deposit-admin.html?view=materials`。
