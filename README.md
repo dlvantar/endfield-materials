@@ -82,3 +82,11 @@ https://dlvantar.github.io/endfield-materials/
 - 不同登录方式不会按用户名或邮箱自动合并，必须显式绑定。
 
 管理端已合并到银行站管理端：`deposit-admin.html?view=materials`。
+
+
+## English page
+
+- `index-en.html` mirrors the storefront in English.
+- English pages show only Discord login. Fluxer / PrUn forum login buttons are hidden.
+- Direct `EFB_AUTH.signInFluxer()` calls and English-page Fluxer callbacks are blocked in the browser.
+- Chinese pages retain the Discord + PrUn forum dual login.
