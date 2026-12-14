@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111412">
+  <meta name="description" content="终末地建材供应 · 联合建材采购终端。按需选择建材、数量与交付节点，提交采购单。">
+  <title>建材采购 · 终末地建材供应</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M0 0h34L48 14v34H14L0 34Z' fill='%23e8c94b'/%3E%3Cpath d='M10 12h20v5H15v5h12v5H15v9h-5V12Z' fill='%23121514'/%3E%3Cpath d='M33 12h5v20h-5z' fill='%23121514'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="./materials.css?v=1">
+  <link rel="stylesheet" href="./discord-auth.css?v=3">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转至主要内容</a>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 20 20"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M6.5 5.5h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="M3.5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 12v2" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 20 20"><circle cx="7" cy="7" r="3.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.4 9.4L16 16M12.8 12.8l2.1-2.1M14.7 14.7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="rail" aria-label="建材供应导航">
+      <a class="brand" href="./index.html" aria-label="终末地建材供应，返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M0 0h34L48 14v34H14L0 34Z" fill="#e8c94b"/>
+            <path d="M10 12h20v5H15v5h12v5H15v9h-5V12Z" fill="#121514"/>
+            <path d="M33 12h5v20h-5z" fill="#121514"/>
+            <path d="M35 34l4 4v-4h-4Z" fill="#121514"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><b>ENDFIELD</b><span>建材供应</span><em>MATERIALS</em></span>
+      </a>
+
+      <nav class="rail-nav" aria-label="建材采购导航">
+        <a class="nav-link is-active" href="#catalog" title="建材目录" aria-current="page">
+          <span class="nav-index" aria-hidden="true">01</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M3 7l8-4 8 4-8 4-8-4Z"/><path d="M3 11l8 4 8-4M3 15l8 4 8-4"/></svg></span>
+          <span class="nav-label"><b>目录</b><em>CATALOG</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="nav-link" href="#order" title="采购单确认">
+          <span class="nav-index" aria-hidden="true">02</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M5 3h8l4 4v12H5z"/><path d="M13 3v4h4M8 11h6M8 14h6M8 17h3"/></svg></span>
+          <span class="nav-label"><b>采购单</b><em>ORDER</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="nav-link" href="#orders" title="我的采购单">
+          <span class="nav-index" aria-hidden="true">03</span>
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 4h14v14H4zM7 8h8M7 11h8M7 14h5"/></svg></span>
+          <span class="nav-label"><b>我的采购单</b><em>MY ORDERS</em></span><span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="rail-status"><span class="signal-dot" aria-hidden="true"></span><div><b>价格库已接入</b><em>PRICE BOOK / 10 SKU</em></div></div>
+        <div class="rail-barcode" aria-hidden="true"></div>
+        <div class="rail-meta"><span>BUILD 4.2.6</span><span>© EFM 2026</span></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-right">
+          <a class="admin-entry" href="./materials-admin.html" aria-label="进入建材管理端" title="进入建材管理端"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.2l6 2.7v5.2c0 3.6-2.4 6.4-6 7.7-3.6-1.3-6-4.1-6-7.7V4.9l6-2.7Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7.2 9.9l1.9 1.9 3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>管理端</span></a>
+          <div class="clock"><span class="clock-label">LOCAL / CCT</span><time id="live-clock"><span id="live-date">2026.12.14</span><b id="live-time">--:--:--</b></time></div>
+        </div>
+      </header>
+
+      <main id="main-content" class="content">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-slash" aria-hidden="true"></span> ENDFIELD MATERIALS / 建材采购</p>
+            <h1 id="page-title">为下一条生产线，<span class="title-block">备好材料。</span></h1>
+            <p class="intro-lede">联合建材供应终端。按需选择标准建材与数量，确认交付节点，提交采购单后由供应站统一核验。</p>
+          </div>
+          <div class="intro-aside">
+            <div class="cycle-block"><span>PRICE BOOK</span><b>10 SKU</b><em>DC / 件 · TALOS REGION</em></div>
+            <a class="button button--ink cta-apply" href="#catalog"><span class="button-copy"><b>开始采购</b><em>OPEN CATALOG</em></span><span class="button-icon" aria-hidden="true"><svg><use href="#i-arrow-up-right"></use></svg></span></a>
+          </div>
+        </section>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <span class="hero-stripe" aria-hidden="true"></span>
+          <span class="hero-ghost-no" aria-hidden="true">MT</span>
+          <div class="hero-top">
+            <div class="hero-kicker"><span class="kicker-index" aria-hidden="true">01</span><div><p class="eyebrow">MATERIALS / 建材供应</p><h2 id="hero-title">联合建材价格库</h2></div></div>
+            <div class="hero-live"><span class="live-status"><span class="signal-dot signal-dot--dark" aria-hidden="true"></span>开放采购</span><span class="hero-sync">SYNC <time id="material-sync">--:--:--</time></span></div>
+          </div>
+          <div class="hero-main">
+            <div class="hero-balance">
+              <div class="balance-line"><span class="balance-value" id="hero-sku-count">10</span><span class="balance-unit">SKU<em>BUILDING MATERIALS / DC</em></span></div>
+              <div class="balance-meta"><span class="delta">标准建材</span><span class="muted">按需采购 · 统一结算</span><span class="balance-id">EFM / MATERIAL PROCUREMENT</span></div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="hero-stat-label">计价单位 <em>CURRENCY</em></span><span class="hero-stat-value">DC</span><span class="hero-stat-index" aria-hidden="true">A / 01</span></div>
+            <div class="hero-stat"><span class="hero-stat-label">采购单位 <em>UNIT</em></span><span class="hero-stat-value">件</span><span class="hero-stat-index" aria-hidden="true">A / 02</span></div>
+            <div class="hero-stat"><span class="hero-stat-label">价格条目 <em>PRICE BOOK</em></span><span class="hero-stat-value"><span id="hero-price-count">10</span> <small>SKU</small></span><span class="hero-stat-index" aria-hidden="true">A / 03</span></div>
+            <a class="hero-stat hero-stat--accent" href="#catalog"><span class="hero-stat-label">采购目录 <em>CATALOG</em></span><span class="hero-stat-value">选择建材</span><span class="hero-stat-link">查看价格 <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></a>
+          </div>
+        </section>
+
+        <section class="section" id="catalog" aria-labelledby="catalog-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">01</span>
+            <div class="section-heading"><p class="eyebrow">MATERIAL CATALOG / 建材目录</p><h2 id="catalog-title">选择建材</h2></div>
+            <div class="section-side"><span class="live-inline">PRICE BOOK / EFM</span><p>价格与单位由供应站统一维护。填写数量后，右侧采购单会同步计算。</p></div>
+          </header>
+          <div class="catalog-toolbar">
+            <span class="catalog-status"><span class="signal-dot signal-dot--dark" aria-hidden="true"></span><b id="catalog-count">—</b> 种建材可采购</span>
+            <span class="catalog-note">单价 / DC · 单位 / 件</span>
+          </div>
+          <div class="material-grid" id="material-grid" aria-live="polite">
+            <div class="catalog-state" id="catalog-state">正在读取建材价格库……</div>
+          </div>
+        </section>
+
+        <section class="section" id="order" aria-labelledby="order-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">02</span>
+            <div class="section-heading"><p class="eyebrow">PURCHASE ORDER / 采购单确认</p><h2 id="order-title">提交采购单</h2></div>
+            <div class="section-side"><span class="live-inline">PROCUREMENT / SECURE</span><p>登录后填写采购方与收货节点。提交后进入供应站核验队列，并以邮件通知管理员。</p></div>
+          </header>
+          <div class="application-panel">
+            <div class="application-form-wrap">
+              <div class="form-head"><div><span class="form-code">FORM 04-M / MATERIAL ORDER</span><h3>建材采购单</h3></div><span class="form-secure"><svg aria-hidden="true"><use href="#i-lock"></use></svg>加密传输</span></div>
+              <form id="material-order-form" novalidate data-discord-gated>
+                <div data-discord-auth></div>
+                <div class="form-alert" id="order-alert" role="alert" hidden><span aria-hidden="true">!</span><p></p></div>
+                <div class="form-row">
+                  <div class="field"><label for="buyer-name"><span>采购方 <i class="required" aria-hidden="true">*</i></span><em class="label-en">BUYER / GROUP</em></label><input id="buyer-name" name="buyer" type="text" maxlength="80" required aria-required="true" placeholder="个人姓名或联合体名称" aria-describedby="buyer-error"><p class="field-error" id="buyer-error"></p></div>
+                  <div class="field"><label for="delivery-node"><span>收货节点 <i class="required" aria-hidden="true">*</i></span><em class="label-en">DELIVERY NODE</em></label><input id="delivery-node" name="delivery" type="text" maxlength="80" required aria-required="true" placeholder="站点、仓库或公司代码" aria-describedby="delivery-error"><p class="field-error" id="delivery-error"></p></div>
+                </div>
+                <div class="field"><label for="order-notes"><span>采购备注</span><em class="label-en">PROCUREMENT NOTES / OPTIONAL</em></label><textarea id="order-notes" name="notes" rows="3" maxlength="500" placeholder="交付时间、包装要求、批次安排或其他说明…" aria-describedby="notes-help"></textarea><p class="field-help" id="notes-help">选填，最多 500 个字符。请勿填写真实账户密码或其他敏感凭证。</p></div>
+                <div class="form-actions"><p class="form-note"><span aria-hidden="true">///</span> <span>采购单价格为供应站统一价；提交后由管理员确认库存与交付。</span></p><button type="submit" class="submit-button" id="order-submit"><span class="submit-copy"><b>提交采购单</b><em>SUBMIT ORDER</em></span><span class="submit-icon" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></span></button></div>
+                <p class="submit-status" id="order-submit-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+
+            <aside class="estimate-panel order-summary-panel" aria-labelledby="order-summary-title">
+              <span class="estimate-ghost" aria-hidden="true">M</span>
+              <div class="estimate-head"><div><p class="eyebrow">ORDER SUMMARY</p><h3 id="order-summary-title">采购单试算</h3></div><span class="estimate-badge">EFM / 04-M</span></div>
+              <div class="order-summary-lines" id="order-lines"><p class="order-summary-empty">尚未选择建材。</p></div>
+              <div class="estimate-hero"><span class="estimate-label">采购合计</span><div class="estimate-total"><b id="order-total">0</b><em>DC</em></div><p>已选 <span id="order-count">0</span> 种材料</p></div>
+              <div class="estimate-note"><span aria-hidden="true">!</span><p>最终价格与可用量由供应站确认。采购单提交不等于支付完成。</p></div>
+              <div class="estimate-footer"><div class="estimate-barcode" aria-hidden="true"></div><div class="estimate-foot-copy"><span>PROCUREMENT INSTRUCTION</span><b>FORM // 04-M</b></div></div>
+            </aside>
+          </div>
+          <div class="process-strip" aria-label="采购流程"><div class="process-step"><span class="process-index">01</span><span class="process-copy"><b>提交采购单</b><em>SUBMIT</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">02</span><span class="process-copy"><b>供应站核验</b><em>VERIFY</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">03</span><span class="process-copy"><b>备货确认</b><em>PREPARE</em></span><i aria-hidden="true">→</i></div><div class="process-step"><span class="process-index">04</span><span class="process-copy"><b>节点交付</b><em>DELIVER</em></span><i aria-hidden="true">→</i></div><div class="process-note"><span>响应周期</span><b>T+1</b></div></div>
+        </section>
+
+        <section class="section" id="orders" aria-labelledby="orders-title">
+          <header class="section-head">
+            <span class="section-number" aria-hidden="true">03</span>
+            <div class="section-heading"><p class="eyebrow">MY ORDERS / 我的采购单</p><h2 id="orders-title">采购记录</h2></div>
+            <div class="section-side"><span class="live-inline">SELF SERVICE / RLS</span><p>仅显示当前登录账户的采购单。登录后会在此同步最新状态。</p></div>
+          </header>
+          <div class="orders-panel">
+            <div class="orders-panel-head"><div><span class="eyebrow">ENDFIELD MATERIALS / HISTORY</span><b>采购单记录</b></div><button type="button" class="orders-refresh" id="orders-refresh">刷新 <em>REFRESH</em></button></div>
+            <p class="orders-state" id="orders-state">登录后查看采购记录。</p>
+            <div class="orders-list" id="orders-list"></div>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <div class="footer-brand"><b>ENDFIELD MATERIALS</b><span>终末地建材供应 · 联合清算网络节点 07</span></div>
+          <div class="footer-grid" aria-hidden="true"></div>
+          <p class="footer-disclaimer">本页面为视觉与交互演示，数据与价格均为虚构，不构成真实商品销售、交付或付款承诺。所有金额以调度券（DC）计。</p>
+          <div class="footer-meta"><span>© 2026 EFM</span><span>SECURE / AES-256</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="order-success-dialog" class="modal modal--success" aria-labelledby="order-success-title">
+    <div class="modal-shell">
+      <div class="success-top"><span class="eyebrow">PROCUREMENT ORDER RECEIVED</span><button type="button" class="modal-close modal-close--light" data-close aria-label="关闭采购单回执"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+      <div class="success-body"><span class="success-mark" aria-hidden="true"><svg><use href="#i-check"></use></svg></span><p class="eyebrow">EFM MATERIALS / RECEIPT</p><h2 id="order-success-title">采购单已提交</h2><p class="success-lede" id="order-success-lede">采购单已进入供应站核验队列。</p>
+        <dl class="receipt"><div><dt>采购单号</dt><dd id="order-receipt-no">—</dd></div><div><dt>采购方</dt><dd id="order-receipt-buyer">—</dd></div><div><dt>收货节点</dt><dd id="order-receipt-delivery">—</dd></div><div><dt>采购合计</dt><dd id="order-receipt-total">—</dd></div><div><dt>材料种类</dt><dd id="order-receipt-count">—</dd></div><div><dt>提交时间</dt><dd id="order-receipt-time">—</dd></div></dl>
+        <div class="success-actions"><button type="button" class="button button--ghost" data-close>继续采购</button><button type="button" class="button button--ink" id="order-view-orders">查看采购记录</button></div><p class="modal-fineprint">管理员会通过邮件收到采购单通知。最终库存、价格与交付以供应站确认结果为准。</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./supabase-config.js?v=1"></script>
+  <script src="./supabase-js.js?v=1"></script>
+  <script src="./supabase-auth.js?v=1"></script>
+  <script src="./materials.js?v=1"></script>
+</body>
+</html>
